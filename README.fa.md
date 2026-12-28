@@ -4,26 +4,42 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio Neo4j">
   </picture>
   <h1>Papilio Neo4j</h1>
-  <p dir="rtl">مدل‌ها، ویژگی‌ها و پرس‌وجوی گراف در Neo4j</p>
-
-[English](README.md) · [برنامهٔ آزمون](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## وضعیت توسعه
+[English](README.md) · [راهنما](docs/README.md) · [معماری](ARCHITECTURE.md) · [مشارکت](CONTRIBUTING.md) · [امنیت](SECURITY.md) · [MIT](LICENSE)
 
-این مخزن خصوصی فعلاً ساختار اولیهٔ بسته را برای پایتون ۳.۱۱ و بالاتر دارد.
-رابط برنامه‌نویسی هنوز در مرحلهٔ طراحی است.
+مدل‌سازی گره و رابطه، بررسی تغییرات ساختار و اجرای عملیات گراف به‌صورت همگام و ناهمگام.
 
-[پیاده‌سازی فعلی](https://github.com/PapilioAPI/papilio-graph/tree/main/src/papilio_graph/neo4j)
+برای مدل، رابطه و کوئری از یک مسیر همگام یا ناهمگام استفاده کنید. تعریف ویژگی‌های مدل به اتصال نیاز ندارد.
 
-## نصب محلی
+## نصب از سورس
 
-این دستورها را در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
 
 ```sh
 python -m pip install .
-python -c "import papilio_neo4j"
 ```
 
-در صورت موفقیت، دستور دوم بدون نمایش پیام پایان می‌یابد.
+## نمونه
+
+```python
+from papilio_neo4j import sync
+
+class Book(sync.Node):
+    title = sync.prop.Str(required=True)
+
+book = Book(title="The Odyssey")
+assert book.title == "The Odyssey"
+```
+
+## امکانات اختیاری
+
+`dishka`, `spatial`
+
+نمونهٔ نصب
+
+```sh
+python -m pip install ".[dishka]"
+```
+
+[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-neo4j/issues)

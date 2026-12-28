@@ -4,26 +4,42 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio Neo4j">
   </picture>
   <h1>Papilio Neo4j</h1>
-  <p>Graph models, properties and queries for Neo4j.</p>
-
-[فارسی](README.fa.md) · [Verification plan](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## Development status
+[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-This private scaffold provides an importable package for Python 3.11+.
-The feature API is still in design.
+Model nodes and relationships, review schema changes and run graph operations with synchronous or asynchronous clients.
 
-[Existing implementation](https://github.com/PapilioAPI/papilio-graph/tree/main/src/papilio_graph/neo4j)
+Choose the sync or aio namespace consistently for models, relationships and queries. Define properties before opening a graph connection.
 
-## Local installation
+## Install from source
 
-Run these commands from the repository root in a virtual environment.
+Development build • Python >=3.11. Run in a virtual environment from the repository root.
 
 ```sh
 python -m pip install .
-python -c "import papilio_neo4j"
 ```
 
-A successful import exits silently.
+## Example
+
+```python
+from papilio_neo4j import sync
+
+class Book(sync.Node):
+    title = sync.prop.Str(required=True)
+
+book = Book(title="The Odyssey")
+assert book.title == "The Odyssey"
+```
+
+## Optional features
+
+`dishka`, `spatial`
+
+Example installation
+
+```sh
+python -m pip install ".[dishka]"
+```
+
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-neo4j/issues)
